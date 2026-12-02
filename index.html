@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3ec">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Turn meeting notes into a shared action board with Standup Elf.">
+  <title>Standup Elf | Notes into next steps</title>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">≋</span> Standup Elf</a>
+    <div class="top-actions"><button id="new-board" class="quiet">＋ New board</button><button id="share" class="quiet" hidden>Copy invite link ↗</button></div>
+  </div></header>
+  <main class="shell">
+    <header class="intro">
+      <div><p class="kicker"><span class="dot"></span> <span id="mode">YOUR MEETING WORKBENCH</span></p>
+      <h1 id="workspace-title">Notes into<br>next steps<span class="accent">.</span></h1>
+      <p id="intro-description">Turn the messy middle of a meeting into a brief your team can act on.</p></div>
+      <div class="intro-stamp" aria-hidden="true"><span>✳</span><strong>THE FOLLOW-THROUGH KIT</strong></div>
+    </header>
+    <p id="workspace-status" class="status" role="status"></p>
+    <div class="workspace">
+      <aside>
+        <section class="panel notes" aria-labelledby="notes-title">
+          <div class="panel-head"><span class="index">01</span><h2 id="notes-title">Raw notes</h2></div>
+          <form id="notes-form">
+            <label for="notes">Paste a meeting log, Slack thread, or voice transcript.</label>
+            <textarea id="notes" maxlength="4000" rows="8" required placeholder="What got decided? Who owns what? What’s in the way?"></textarea>
+            <div class="field-footer"><span>Don’t paste confidential details.</span><span id="usage">0 / 4000</span></div>
+            <button class="primary" id="extract">Extract with AI <span aria-hidden="true">↗</span></button>
+          </form>
+          <button class="quiet sample-button" id="sample">Try with sample notes <span aria-hidden="true">→</span></button>
+        </section>
+        <section class="panel history" id="history" hidden aria-labelledby="history-title">
+          <div class="panel-head"><span class="index">02</span><h2 id="history-title">Meeting history</h2></div>
+          <form id="search-form" role="search">
+            <label class="sr-only" for="query">Search this board</label>
+            <input type="search" id="query" placeholder="Search this board" maxlength="100">
+            <button class="quiet">Find</button>
+          </form>
+          <div id="meeting-list"></div>
+          <p id="history-status" class="empty" role="status"></p>
+          <button id="delete-board" class="minor danger" hidden>Delete board</button>
+        </section>
+      </aside>
+      <section class="panel output" aria-labelledby="brief-title">
+        <div class="panel-head"><span class="index teal">✳</span><h2 id="brief-title">Meeting brief</h2><span id="source" class="badge" hidden></span></div>
+        <div id="blank" class="blank"><div aria-hidden="true" class="blank-icon"><span></span><span></span><span></span><b>✓</b></div><h3>A little less meeting, a lot more doing.</h3><p>Your decisions, action items and blockers will go here. Try the sample to see a finished brief.</p></div>
+        <div id="brief" hidden>
+          <div class="brief-header"><div><p id="meeting-date" class="kicker"></p><h3 id="meeting-title"></h3></div><button id="save" class="primary">Save to board</button></div>
+          <p id="summary" class="summary"></p>
+          <div class="copy"><label for="format">Send summary as</label><div><select id="format"><option value="markdown">Markdown</option><option value="slack">Slack</option><option value="email">Email</option></select><button id="copy-summary" class="quiet">Copy summary</button></div></div>
+          <textarea id="copy-preview" aria-label="Copyable summary" rows="6" readonly hidden></textarea>
+          <div class="section-heading"><h4>Action items</h4><span id="progress" class="badge"></span></div><div id="action-list"></div>
+          <div class="split"><section><h4>Decisions</h4><ul id="decisions"></ul></section><section><h4>Blockers</h4><ul id="blockers"></ul></section></div>
+        </div>
+        <p id="brief-status" class="status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="shell foot"><details><summary>About Standup Elf</summary><p>A server-side Netlify Function uses Netlify AI Gateway to extract a structured brief. Netlify Database keeps shared boards, action updates, meeting history, and daily rate limits. Raw notes are sent for extraction but are not stored; only briefs you save are stored. Anyone with an invite link can read and edit that board.</p></details><span>MADE FOR NETLIFY UNWRAPPED</span></footer>
+  <dialog id="board-dialog">
+    <form id="board-form"><p class="kicker"><span class="dot"></span> START A WORKSPACE</p><h2>Create a team board.</h2>
+      <p>No sign-in. Anyone with the invite link can read and edit this board. Share it with your team only.</p>
+      <label for="board-name">Board name</label><input id="board-name" required maxlength="80" placeholder="e.g. Product team">
+      <div class="dialog-actions"><button type="button" id="cancel-board" class="quiet">Cancel</button><button id="create-board" class="primary">Create board</button></div>
+      <p id="board-status" class="status" role="status"></p>
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
